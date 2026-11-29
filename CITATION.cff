@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős Problem #654: pinned-distance bounds without four concyclic points, and f(7) = 4"
+type: report
+version: "1.0"
+date-released: "2026-11-30"
+authors:
+  - family-names: "Iwama"
+    given-names: "Seiichi"
+license: CC-BY-4.0
+abstract: "Upper bounds f(4m) <= 3m-2, a 3/4 lower bound on two perpendicular lines, small upper bounds f(12)<=7, f(15)<=9, f(16)<=10, and a computer-assisted proof that f(7)=4, for Erdős Problem #654. Mathematics produced and cross-checked by Claude (Anthropic) and Gemini (Google); coordinated and released by the listed author; not checked by a human expert; not peer reviewed."
+keywords: ["Erdős problems", "distinct distances", "pinned distances", "discrete geometry"]
