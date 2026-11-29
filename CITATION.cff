@@ -4,7 +4,7 @@ title: "Erdős Problem #654: pinned-distance bounds without four concyclic point
 type: report
 version: "1.0"
 date-released: "2026-11-30"
-authors:
+doi: 10.5281/zenodo.24659458authors:
   - family-names: "Iwama"
     given-names: "Seiichi"
 license: CC-BY-4.0
