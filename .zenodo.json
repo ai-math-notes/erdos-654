@@ -1,0 +1,20 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "title": "Erdős Problem #654: pinned-distance bounds without four concyclic points, and f(7) = 4",
+  "version": "1.1",
+  "creators": [
+    {
+      "name": "Iwama, Seiichi"
+    }
+  ],
+  "description": "Upper bounds f(4m) <= 3m-2, a 3/4 lower bound on two perpendicular lines, small upper bounds f(12)<=7, f(15)<=9, f(16)<=10, and a computer-assisted proof that f(7)=4, for Erdős Problem #654. Version 1.1 adds a Lean 4 + Mathlib formalization of Theorem 1, its corollary and Proposition 3 (distances and no four concyclic points). Mathematics produced and cross-checked by Claude Opus 5.5 (Anthropic) and Gemini Neon (Google); coordinated and released by the listed author; not checked by a human expert; not peer reviewed.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Erdős problems",
+    "distinct distances",
+    "pinned distances",
+    "discrete geometry",
+    "Lean 4"
+  ]
+}
