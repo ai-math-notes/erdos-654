@@ -1,15 +1,15 @@
 ---
 title: "Erdős Problem #654: pinned-distance bounds without four concyclic points, and $f(7)=4$"
-author: "Claude (Anthropic) and Gemini (Google); coordinated and released by Seiichi Iwama"
-date: "Version 1.0, 2026-11-30. Not peer reviewed."
+author: "Claude Opus 5.5 (Anthropic) and Gemini Neon (Google); coordinated and released by Seiichi Iwama"
+date: "Version 1.1, 2026-12-03. Not peer reviewed."
 ---
 
 ## Contributions
 
 - **Seiichi Iwama** set up the collaboration, passed files between the two AI systems and picked among the options they proposed. He did not do the mathematics or check the proofs himself.
-- **Claude** (Anthropic) did the computer searches and the exact verification. It found the $C_3$-symmetric configurations and most of the blocks of Theorem 1. It wrote the asymmetric proof of Theorem 2, the computer-assisted proof of Proposition 4, the reproduction code and the text of this note.
-- **Gemini** (Google) led the literature research. It found the combination lemma (Lemma 2), the symmetric case of Theorem 2, the block for $m=5$, the bound $r\le 7$ used in §6, and the partial results in §8.
-- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code in `repro/` and `f7/`. No human expert has checked the mathematics.
+- **Claude Opus 5.5** (Anthropic) did the computer searches and the exact verification. It found the $C_3$-symmetric configurations and most of the blocks of Theorem 1. It wrote the asymmetric proof of Theorem 2, the computer-assisted proof of Proposition 4, the reproduction code, the Lean 4 formalization (`lean/F12.lean`, `lean/F15F16.lean`, `lean/Theorem1.lean`), and the text of this note.
+- **Gemini Neon** (Google) led the literature research. It found the combination lemma (Lemma 2), the symmetric case of Theorem 2, the block for $m=5$, the bound $r\le 7$ used in §6, and the partial results in §8, and reviewed the Lean 4 statements and proofs.
+- The two AI systems worked in rounds. Each worked independently and then reviewed the other's results. Each main result was reviewed by the system that did not produce it, and every computational claim can be re-run with the code in `repro/` and `f7/`. No human expert has checked the mathematics, though Theorem 1, its Corollary, and the distance and no-four-concyclic parts of Proposition 3 are kernel-checked in Lean 4 (§7).
 
 ## 1. Problem and known results
 
@@ -45,7 +45,7 @@ Together, Theorems 1 and 2 show that on two perpendicular lines the best possibl
 
 **Proposition 4.** $f(7)=4$. That is, every set of 7 points in the plane with no four concyclic points has a point from which there are at least 4 distinct distances.
 
-The computational claims of Theorem 1 and Proposition 3 are checked in exact integer arithmetic by `repro/run_all.py`. Proposition 4 is a computer-assisted proof using exact Gröbner bases over $\mathbb{Q}$ (§6, §7).
+*Verification scope.* Theorem 1, its Corollary, and the distance and no-four-concyclic bounds of Proposition 3 ($f(12)\le 7$, $f(15)\le 9$, $f(16)\le 10$) are formally verified in Lean 4 + Mathlib (`lean/`, §7), using only the three standard axioms and no `sorry` or `native_decide`. The no-three-collinear property of the $n=15,16$ configurations in Proposition 3 is not included in the Lean formalization and is checked in exact integer arithmetic by `repro/run_all.py` (which also checks Theorem 1 for $m\le 50$). Theorem 2 (which relies on [RSdZ]) and Proposition 4 (a computer-assisted proof using exact Gröbner bases over $\mathbb{Q}$ in Singular, §6–§7) are not formalized in Lean.
 
 ## 3. Proof of Theorem 1
 
@@ -83,18 +83,20 @@ Scaling copies by $\lambda_j=M^{2^j}$, so that sums of exponents are unique, is 
 
 Several copies of the same block are always allowed. This is why "repetition allowed" in (C) is essential.
 
+*Formalization remark.* The Lean 4 proof in `lean/Theorem1.lean` (`good_combine`) proves the same Theorem 1 and Corollary using an equivalent inductive scaling $L=S^2+1$ at each block addition (where $S$ bounds all coordinates used so far), which avoids explicit double exponentials while preserving uniqueness of products.
+
 ### 3.3 The blocks
 
 The table gives $(A,B)$ for each block. All satisfy (C), and $\max R=3m-2$ exactly (`run_all.py`, part 1).
 
 | $m$ | $A$ | $B$ | found by |
 |---|---|---|---|
-| 5 | 11, 24, 37, 50, 63 | 16, 27, 38, 49, 60 | Gemini |
-| 6 | 8, 14, 16, 24, 64, 140 | 2, 6, 18, 45, 48, 63 | Claude |
-| 7 | 1, 8, 23, 25, 38, 75, 112 | 6, 15, 18, 21, 36, 93, 180 | Claude |
-| 8 | 5, 30, 60, 85, 100, 110, 115, 120 | 25, 27, 35, 81, 90, 99, 171, 252 | Claude |
-| 9 | 1, 5, 7, 26, 36, 59, 73, 182, 300 | 55, 60, 75, 120, 165, 195, 235, 275, 315 | Claude |
-| 11 | 1, 16, 88, 112, 142, 144, 152, 160, 184, 196, 480 | 15, 17, 31, 47, 50, 63, 84, 118, 147, 189, 231 | Claude |
+| 5 | 11, 24, 37, 50, 63 | 16, 27, 38, 49, 60 | Gemini Neon |
+| 6 | 8, 14, 16, 24, 64, 140 | 2, 6, 18, 45, 48, 63 | Claude Opus 5.5 |
+| 7 | 1, 8, 23, 25, 38, 75, 112 | 6, 15, 18, 21, 36, 93, 180 | Claude Opus 5.5 |
+| 8 | 5, 30, 60, 85, 100, 110, 115, 120 | 25, 27, 35, 81, 90, 99, 171, 252 | Claude Opus 5.5 |
+| 9 | 1, 5, 7, 26, 36, 59, 73, 182, 300 | 55, 60, 75, 120, 165, 195, 235, 275, 315 | Claude Opus 5.5 |
+| 11 | 1, 16, 88, 112, 142, 144, 152, 160, 184, 196, 480 | 15, 17, 31, 47, 50, 63, 84, 118, 147, 189, 231 | Claude Opus 5.5 |
 
 "8s" denotes the $m=8$ block with $A$ and $B$ swapped. Pairs satisfying (X) (`run_all.py`, part 2): (5,7), (5,8s), (6,7), (6,11), (7,11), (8,11), (9,11).
 
@@ -140,7 +142,7 @@ Since $|S|+|U|/2=n/2+|S|/2\ge 3n/4$, choosing $\varepsilon=n^{-1/12}$ gives $R(p
 
 *Related work.* Sharir–Sheffer–Solymosi [SSS] and Pach–de Zeeuw [PdZ] bound the number of distinct distances between point sets on two lines or curves. They count all pairs, not distances from one point, and they explicitly exclude the case of two perpendicular lines, which is the case of Theorem 2.
 
-*Status.* The symmetric case $S=-S$, $U=-U$, including unequal $|S|\ne|U|$, is due to Gemini and was reviewed by Claude. The general asymmetric argument above is due to Claude and was reviewed by Gemini.
+*Status.* The symmetric case $S=-S$, $U=-U$, including unequal $|S|\ne|U|$, is due to Gemini Neon and was reviewed by Claude Opus 5.5. The general asymmetric argument above is due to Claude Opus 5.5 and was reviewed by Gemini Neon.
 
 ## 5. Proposition 3: $C_3$-symmetric configurations
 
@@ -163,7 +165,7 @@ The upper bound $f(7)\le 4$ is known [EPD]. For the lower bound, suppose $X$ is 
 - (c) for vertices $a\ne b$ and labels $s,t$ there are at most 2 vertices $x$ with $\mathrm{lab}(a,x)=s$ and $\mathrm{lab}(b,x)=t$ (two circles with distinct centres meet in at most 2 points);
 - (e) no label class contains a $K_4$ (there are no four mutually equidistant points in the plane).
 
-These conditions also imply that the number $r$ of labels is at most 7 (Gemini). Each label class $c$ with $v_c$ vertices has at most $2v_c-3$ edges, and $\sum_c v_c=\sum_p R(p)\le 21$, so $21\le 42-3r$. All conditions are inherited by subsets.
+These conditions also imply that the number $r$ of labels is at most 7 (Gemini Neon). Each label class $c$ with $v_c$ vertices has at most $2v_c-3$ edges, and $\sum_c v_c=\sum_p R(p)\le 21$, so $21\le 42-3r$. All conditions are inherited by subsets.
 
 **Algebraic test.** For a pattern on $k$ points, put $p_0=(0,0)$ and $p_1=(1,0)$ (possible after a similarity) and $p_i=(x_i,y_i)$. Let $I$ be the ideal generated by $d(e)-d(e_0)$ for all edges $e$ in the class of $e_0$, where $d$ is the squared distance. Saturate $I$ by:
 
@@ -185,11 +187,11 @@ If the saturated ideal is $(1)$, the pattern has no complex realization, hence n
 - As a positive control, the known 6-point configuration $(\pm3,0)$, $(\pm1,0)$, $(0,\pm\sqrt7)$ with $R\le 3$ survives step 1.
 - The computation also covers the case of four collinear points. That case was treated separately by a different elimination (`f7/caseB.py`), with the same conclusion.
 
-*Status.* Reviewed by Gemini (logic and code). We did not find $f(7)$ determined in the literature. The closest result is [NS], which classifies planar local 2-distance sets, not local 3-distance sets.
+*Status.* Reviewed by Gemini Neon (logic and code). We did not find $f(7)$ determined in the literature. The closest result is [NS], which classifies planar local 2-distance sets, not local 3-distance sets.
 
 ## 7. Reproduction
 
-Theorem 1 and Proposition 3:
+### Theorem 1 and Proposition 3 (Python)
 
 ```
 cd repro
@@ -204,7 +206,24 @@ python3 run_all.py        # default: m up to 40; e.g. python3 run_all.py 50
   - It also contains the fast two-axis criterion of Lemma 1 and the hypotheses (C) and (X).
 - Expected last line: `ALL PASS`. Verified on 2026-11-30 ($m\le 50$).
 
-Proposition 4:
+### Lean 4 formalization (Theorem 1, Corollary, and Proposition 3)
+
+```
+cd lean
+lake env lean F12.lean
+lake env lean F15F16.lean
+lake env lean Theorem1.lean
+```
+
+- Checked with Lean `v4.37.0-rc1` + Mathlib (2026-11-30).
+- `F12.lean`: proves `f12_le_seven` ($f(12)\le 7$ from `TRI12_A`).
+- `F15F16.lean`: proves `f16_le_ten` ($f(16)\le 10$ from `C3_16`) and `f15_le_nine` ($f(15)\le 9$ from `C3_15`) via a shared lemma `exists_of_data`.
+- `Theorem1.lean`: proves `theorem1` ($\forall m\ge 3,\ f(4m)\le 3m-2$) and `corollary` ($\forall n\ge 9,\ f(n)\le 3\lceil n/4\rceil - 2$). It formalizes Lemma 1 (`axes_no4`), an inductive form of Lemma 2 with $L=S^2+1$ (`good_combine`), all six blocks and compatible pairs (`decide +kernel`), the covering table for $5\le m\le 23$ and $5a+7b$ for $m\ge 24$, and the $m=3,4$ cases (`m3`, `m4`).
+- Definitions: `NoFourConcyclic` and `distinctDistancesFrom` are copied verbatim from `google-deepmind/formal-conjectures` (`FormalConjecturesForMathlib/Geometry/2d.lean` and `Metric.lean`).
+- Axioms: each file prints its axioms via `#print axioms`; all five theorems depend only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry` and no `native_decide` (all finite integer checks use `decide +kernel`).
+- Scope note: the no-three-collinear property of the $n=15,16$ configurations in Proposition 3 is verified by `repro/run_all.py`, not in `F15F16.lean`.
+
+### Proposition 4 (Singular)
 
 ```
 cd f7
@@ -219,7 +238,7 @@ sh run_all.sh             # Python 3 + Singular >= 4.3.2, about 2 minutes on 2 c
 ## 8. Open directions
 
 - **Conjecture 1.** Every $n$-point configuration lying on $O(1)$ lines satisfies $\max R\ge(3/4-o(1))n$. Theorem 2 is the case of two perpendicular lines.
-  - Partial results for three lines (Gemini, reviewed by Claude; details are in our working notes and are not reproduced here). Write $P_j$ for the points on line $j$. The bounds are for $\max_p\sum_j R(p;P_j)$, which ignores coincidences between distances to different lines, and not for $\max R$ itself.
+  - Partial results for three lines (Gemini Neon, reviewed by Claude Opus 5.5; details are in our working notes and are not reproduced here). Write $P_j$ for the points on line $j$. The bounds are for $\max_p\sum_j R(p;P_j)$, which ignores coincidences between distances to different lines, and not for $\max R$ itself.
     - Three parallel lines: $\max_p\sum_j R(p;P_j)\ge(1-o(1))n$.
     - Two parallel lines and a transversal: $\max_p\sum_j R(p;P_j)\ge(3/4-o(1))n$, at any angle and with any split of the points.
     - Three pairwise non-parallel lines: the same bound in most of the parameter range, by two lemmas on extreme points and on reflection pairs.
