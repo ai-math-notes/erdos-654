@@ -31,4 +31,4 @@ Here f(n) is the smallest possible value of max_p R(p), the largest number of di
 - Code (`repro/`, `f7/`, `lean/`): MIT, see `LICENSE-CODE`.
 
 ## How to cite
-See `CITATION.cff`. DOI (all versions): [10.5281/zenodo.24659458](https://doi.org/10.5281/zenodo.24659458). Version 1.0: [10.5281/zenodo.24659459](https://doi.org/10.5281/zenodo.24659459).
+See `CITATION.cff`. DOI (all versions): [10.5281/zenodo.24659458](https://doi.org/10.5281/zenodo.24659458). Version 1.0: [10.5281/zenodo.24659459](https://doi.org/10.5281/zenodo.24659459). Version 1.1: [10.5281/zenodo.24755003](https://doi.org/10.5281/zenodo.24755003).
